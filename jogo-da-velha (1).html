@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jogo da Velha</title>
+<style>
+body{font-family:sans-serif;text-align:center;background:#1f2540;color:#fff}
+#tab{display:grid;grid-template-columns:repeat(3,90px);gap:6px;justify-content:center}
+#tab button{height:90px;font-size:48px}
+.vence{background:#ffb703;animation:pulo .5s infinite alternate}
+#msg.festa{font-size:30px;color:#ffb703;animation:pulo .5s infinite alternate}
+@keyframes pulo{to{transform:scale(1.12)}}
+.confete{position:fixed;top:-50px;font-size:32px;pointer-events:none;animation:cair 3s linear forwards}
+@keyframes cair{to{transform:translateY(115vh) rotate(360deg)}}
+</style></head><body>
+<h1>Jogo da Velha</h1>
+<p id="placar"></p>
+<p id="msg"></p>
+<div id="tab"></div>
+<p><button onclick="reiniciar()">Reiniciar</button></p>
+<script>
+var tab, vez, fim, ganhadora;
+var vitoriasX = 0, vitoriasO = 0;
+var vitorias = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+function reiniciar() {
+  tab = ["", "", "", "", "", "", "", "", ""];
+  vez = "X";
+  fim = false;
+  ganhadora = [];
+  desenhar("Vez do X");
+}
+function desenhar(texto) {
+  var html = "";
+  for (var i = 0; i < 9; i++) {
+    var classe = (ganhadora.indexOf(i) != -1) ? ' class="vence"' : '';
+    html += '<button' + classe + ' onclick="jogar(' + i + ')">' + tab[i] + '</button>';
+  }
+  document.getElementById("tab").innerHTML = html;
+  document.getElementById("placar").textContent = "X: " + vitoriasX + "   |   O: " + vitoriasO;
+  document.getElementById("msg").textContent = texto;
+  document.getElementById("msg").className = (ganhadora.length > 0) ? "festa" : "";
+}
+function jogar(i) {
+  if (tab[i] != "" || fim) { return; }
+  tab[i] = vez;
+  var venceu = false;
+  for (var k = 0; k < 8; k++) {
+    var a = vitorias[k];
+    if (tab[a[0]] != "" && tab[a[0]] == tab[a[1]] && tab[a[0]] == tab[a[2]]) { venceu = true; ganhadora = a; }
+  }
+  if (venceu) {
+    fim = true;
+    if (vez == "X") { vitoriasX++; } else { vitoriasO++; }
+    desenhar("🏆 O " + vez + " venceu! 🎉");
+    confete();
+  }
+  else if (tab.indexOf("") == -1) { fim = true; desenhar("Empate!"); }
+  else { vez = (vez == "X") ? "O" : "X"; desenhar("Vez do " + vez); }
+}
+function confete() {
+  var emojis = ["🎉", "🎊", "⭐", "🏆"];
+  for (var i = 0; i < 30; i++) {
+    var c = document.createElement("span");
+    c.className = "confete";
+    c.textContent = emojis[i % 4];
+    c.style.left = Math.random() * 95 + "vw";
+    c.style.animationDelay = Math.random() + "s";
+    c.onanimationend = function () { this.remove(); };
+    document.body.appendChild(c);
+  }
+}
+reiniciar();
+</script></body></html>
