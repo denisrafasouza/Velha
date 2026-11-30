@@ -29,12 +29,16 @@ function reiniciar() {
   ganhadora = [];
   desenhar("Vez do X");
 }
+  // Verifica a posição vencedoras
 function desenhar(texto) {
   var html = "";
   for (var i = 0; i < 9; i++) {
     var classe = (ganhadora.indexOf(i) != -1) ? ' class="vence"' : '';
     html += '<button' + classe + ' onclick="jogar(' + i + ')">' + tab[i] + '</button>';
   }
+  // coloca os botão 
+  // Atualiza o placar
+  // último Verifica se tem vencedor
   document.getElementById("tab").innerHTML = html;
   document.getElementById("placar").textContent = "X: " + vitoriasX + "   |   O: " + vitoriasO;
   document.getElementById("msg").textContent = texto;
