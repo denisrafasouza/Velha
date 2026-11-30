@@ -39,6 +39,8 @@ function desenhar(texto) {
   var html = "";
   for (var i = 0; i < 9; i++) {
     var classe = (ganhadora.indexOf(i) != -1) ? ' class="vence"' : '';
+    //criaTodosBotao chama função e preenche 
+
     html += '<button' + classe + ' onclick="jogar(' + i + ')">' + tab[i] + '</button>';
   }
   // coloca os botão 
